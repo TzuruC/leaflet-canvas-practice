@@ -7,6 +7,7 @@
     <title>Vite App</title>
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="src/assets/scss/pannel.scss" />
     <style>
       /* 預設讓地圖全螢幕填滿 */
       body,
@@ -23,14 +24,12 @@
   <body>
     <!-- 地圖容器 -->
     <div id="map"></div>
+    <div id="zoom-level" class="zoom-label"></div>
 
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-    <script>
-      // 建立地圖，啟用 Canvas 渲染
-      const map = L.map("map", {
-        preferCanvas: true,
-      }).setView([25.033, 121.5654], 13);
+    <!-- customize Leaflet  -->
 
+    <script>
       // 圖磚仍然是 raster，所以還是用 <img> 疊加，不走 canvas
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution:
@@ -51,6 +50,19 @@
 
       // 如果要加 Marker（icon 圖片還是 DOM 方式），建議用 CircleMarker 取代
       // 或者寫自訂 Canvas layer
+    </script>
+    <!-- 顯示縮放介面 -->
+    <script>
+      const zoomLabel = document.getElementById("zoom-level");
+      console.log(zoomLabel);
+
+      function updateZoom() {
+        zoomLabel.innerText = "縮放: " + map.getZoom();
+      }
+      // 初始化顯示
+      updateZoom();
+      // 當縮放結束時更新
+      map.on("zoomend", updateZoom);
     </script>
     <script type="module" src="/src/main.js"></script>
   </body>
