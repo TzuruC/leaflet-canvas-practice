@@ -28,7 +28,8 @@
 
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
     <!-- customize Leaflet  -->
-
+    <script src="src/assets/js/renderMap.js"></script>
+    <script src="src/assets/js/renderShip.js"></script>
     <script>
       // 圖磚仍然是 raster，所以還是用 <img> 疊加，不走 canvas
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -37,16 +38,6 @@
       }).addTo(map);
 
       // 在 Canvas 上畫 CircleMarker
-      L.circleMarker([25.033, 121.5654], {
-        radius: 12,
-        fillColor: "red",
-        color: "black",
-        weight: 2,
-        opacity: 1,
-        fillOpacity: 0.8,
-      })
-        .addTo(map)
-        .bindPopup("這裡是台北101 (Canvas)");
 
       // 如果要加 Marker（icon 圖片還是 DOM 方式），建議用 CircleMarker 取代
       // 或者寫自訂 Canvas layer
@@ -54,15 +45,24 @@
     <!-- 顯示縮放介面 -->
     <script>
       const zoomLabel = document.getElementById("zoom-level");
-      console.log(zoomLabel);
 
       function updateZoom() {
         zoomLabel.innerText = "縮放: " + map.getZoom();
+        console.log(map.getZoom());
       }
       // 初始化顯示
       updateZoom();
       // 當縮放結束時更新
       map.on("zoomend", updateZoom);
+    </script>
+    <!-- 加比例尺-->
+    <script>
+      L.control
+        .scale({
+          metric: true, // 顯示公尺
+          imperial: false, // 不顯示英制
+        })
+        .addTo(map);
     </script>
     <script type="module" src="/src/main.js"></script>
   </body>
