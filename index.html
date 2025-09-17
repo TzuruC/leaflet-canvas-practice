@@ -28,8 +28,10 @@
 
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
     <!-- customize Leaflet  -->
-    <script src="src/assets/js/renderMap.js"></script>
-    <script src="src/assets/js/renderShip.js"></script>
+    <script src="/assets/js/renderMap.js"></script>
+    <script src="/assets/js/VesselModels.js"></script>
+    <script src="/assets/js/VesselShape.js"></script>
+    <!-- <script src="src/assets/js/renderShip.js"></script> -->
     <script>
       // 圖磚仍然是 raster，所以還是用 <img> 疊加，不走 canvas
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -48,7 +50,6 @@
 
       function updateZoom() {
         zoomLabel.innerText = "縮放: " + map.getZoom();
-        console.log(map.getZoom());
       }
       // 初始化顯示
       updateZoom();
