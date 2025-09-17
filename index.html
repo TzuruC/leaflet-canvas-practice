@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite App</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="src/assets/scss/pannel.scss" />
+    <style>
+      /* 預設讓地圖全螢幕填滿 */
+      body,
+      html {
+        margin: 0;
+        height: 100%;
+      }
+      #map {
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 地圖容器 -->
+    <div id="map"></div>
+    <div id="zoom-level" class="zoom-label"></div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <!-- customize Leaflet  -->
+    <script src="src/assets/js/renderMap.js"></script>
+    <script src="src/assets/js/renderShip.js"></script>
+    <script>
+      // 圖磚仍然是 raster，所以還是用 <img> 疊加，不走 canvas
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> 貢獻者',
+      }).addTo(map);
+
+      // 在 Canvas 上畫 CircleMarker
+
+      // 如果要加 Marker（icon 圖片還是 DOM 方式），建議用 CircleMarker 取代
+      // 或者寫自訂 Canvas layer
+    </script>
+    <!-- 顯示縮放介面 -->
+    <script>
+      const zoomLabel = document.getElementById("zoom-level");
+
+      function updateZoom() {
+        zoomLabel.innerText = "縮放: " + map.getZoom();
+        console.log(map.getZoom());
+      }
+      // 初始化顯示
+      updateZoom();
+      // 當縮放結束時更新
+      map.on("zoomend", updateZoom);
+    </script>
+    <!-- 加比例尺-->
+    <script>
+      L.control
+        .scale({
+          metric: true, // 顯示公尺
+          imperial: false, // 不顯示英制
+        })
+        .addTo(map);
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
