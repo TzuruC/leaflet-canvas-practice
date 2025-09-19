@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite App</title>
+    <title>船隊管理</title>
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
     <link rel="stylesheet" href="src/assets/scss/pannel.scss" />
@@ -34,9 +34,9 @@
     <!-- <script src="src/assets/js/renderShip.js"></script> -->
     <script>
       // 圖磚仍然是 raster，所以還是用 <img> 疊加，不走 canvas
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
         attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> 貢獻者',
+          '&copy; <a href="https://www.esri.com/en-us/home">Esri</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       }).addTo(map);
 
       // 在 Canvas 上畫 CircleMarker
@@ -56,15 +56,7 @@
       // 當縮放結束時更新
       map.on("zoomend", updateZoom);
     </script>
-    <!-- 加比例尺-->
-    <script>
-      L.control
-        .scale({
-          metric: true, // 顯示公尺
-          imperial: false, // 不顯示英制
-        })
-        .addTo(map);
-    </script>
+    
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

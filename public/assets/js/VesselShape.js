@@ -53,6 +53,7 @@ var CustomCanvasLayer = L.Layer.extend({
 
 	        // 計算每個標記的螢幕
 	        var points = VesselData.map(vessel => {
+				
 	            var point = this._map.latLngToContainerPoint([vessel.Lat, vessel.Lng]);
 	   
 	            let TCMColor = "#842B00"; 
@@ -67,6 +68,11 @@ var CustomCanvasLayer = L.Layer.extend({
 	                Lng : vessel.Lng,
 	                IMO : vessel.IMO,
 	                ShipName_EN : vessel.ShipName_EN,
+					iconBg: vessel.CustomSymbolBgColor, // 0919新標籤
+					iconWord: vessel.CustomSymbol,
+					iconColor: vessel.CustomSymbolColor,
+					ShipType: vessel.ShipType,
+					ShipStatus: vessel.Status
 	            };
 	        });
 
@@ -102,16 +108,33 @@ var CustomCanvasLayer = L.Layer.extend({
 	                if (zoomLevel >= 14) {
 
 						let baseZoom = 14;
-						let baseSize = 10;
-						let zoomDiff = zoomLevel - baseZoom;
-						let size = baseSize * Math.pow(2, zoomDiff);
+						let baseSize = 10; // 原訂 var size = 10
+						let zoomDiff = zoomLevel - baseZoom; // 計算與14級時差多少倍率
+						// 每多放大一級，大小乘 2；縮小一級，大小除 2
+						let size = baseSize * Math.pow(2, zoomDiff); // 放大/縮小 2 的 n 次方 						
 	                	
 	                	// var size = 10;
 	                	 
 	                	if (point.Sog == 0) {	                		
 	                		drawNormalShip0(size, ctx, point, angle);	                		
-	                	}else{		                	
-							drawNormalShipTwo(size, ctx, point, angle);	                		
+	                	}else{		   
+							console.log(point);
+							
+							switch (point.ShipType) {
+								case 'cargo':
+									drawNormalShipCargo(size, ctx, point, angle);
+									break;
+								case 'LNG':
+									drawNormalShipLNG(size, ctx, point, angle);  									
+									break;
+								case 'bulk':
+									drawNormalShipBulk(size, ctx, point, angle);
+									break;
+																
+								default:
+									drawNormalShipDefault(size, ctx, point, angle);
+									break;
+							}             	          		
 	                	}
 	                	
 	                }else{
@@ -153,8 +176,11 @@ var CustomCanvasLayer = L.Layer.extend({
 	                ctx.fillStyle = 'blue';  // 填充顏色
 	                ctx.font = '14px sans-serif';
 	                if (zoomLevel >= 14) {
-						// drawShipName(ctx,point);
-						drawShipLabel(ctx,point);
+						if(point.iconWord){
+							drawShipComplexLabel(ctx, point);
+						}else{
+							drawShipLabel(ctx,point);
+						}						
 	                }else{
 	                	ctx.strokeText(point.ShipName_EN, point.x + 12, point.y + 1);
 	 	                ctx.fillText(point.ShipName_EN, point.x + 12, point.y + 1);
@@ -209,23 +235,77 @@ var CustomCanvasLayer = L.Layer.extend({
 
 //假渲染資料
 var VesselData = [
-{
-	Lat: 25.033,
-	Lng: 121.5654,
-	Heading: 90,
-	Sog: "10",
-	IMO: "1234567",
-	ShipName_EN: "Ever Glory"
-},
-{
-	Lat: 25.035,
-	Lng: 121.567,
-	Heading: 270,
-	Sog: "0",
-	IMO: "7654321",
-	ShipName_EN: "Ocean Peace"
-}
+	{
+	  Lat: 22.53405,  // 往東南移動
+	  Lng: 120.30303,
+	  Heading: 143,
+	  Sog: 10,
+	  IMO: "1234567",
+	  ShipName_EN: "Ever Glory",
+	  ShipType: "cargo",
+	  Status: "航行中",
+	  CustomSymbol: "競",
+	  CustomSymbolBgColor: "#B71C1C",
+	  CustomSymbolColor: "#fff"
+	},
+	{
+	  Lat: 22.54025,
+	  Lng: 120.34571,
+	  Heading: -51,
+	  Sog: 0,
+	  IMO: "7654321",
+	  ShipName_EN: "Ocean Peace",
+	  ShipType: "bulk",
+	  Status: "等泊",
+	  CustomSymbol: "租",
+	  CustomSymbolBgColor: "#1B5E20",
+	  CustomSymbolColor: "#fff"
+	},
+	{
+	  Lat: 22.55006,
+	  Lng: 120.30742,
+	  Heading: 180,
+	  Sog: 12,
+	  IMO: "2345678",
+	  ShipName_EN: "Sea Explorer",
+	  ShipType: "LNG",
+	  Status: "航行中",
+	  CustomSymbol: "⛴︎",
+	  CustomSymbolBgColor: "red",
+	  CustomSymbolColor: "#fff"
+	},
+	{
+	  Lat: 22.55455,
+	  Lng: 120.32194,
+	  Heading: 45,
+	  Sog: 8,
+	  IMO: "8765432",
+	  ShipName_EN: "Blue Horizon",
+	  ShipType: "default",
+	  Status: "異常",
+	  CustomSymbol: "",
+	  CustomSymbolBgColor: "#159222",
+	  CustomSymbolColor: "#fff"
+	},
+	{
+	  Lat: 22.55376,
+	  Lng: 120.2898,
+	  Heading: 135,
+	  Sog: 5,
+	  IMO: "3456789",
+	  ShipName_EN: "Ocean Star",
+	  ShipType: "cargo",
+	  Status: "航行中",
+	  CustomSymbol: "$",
+	  CustomSymbolBgColor: "#4A148C",
+	  CustomSymbolColor: "#fff"
+	}
 ];
+
+
+  
+
+
 
 var vesselLayer = new CustomCanvasLayer(VesselData);
 vesselLayer.addTo(map);
